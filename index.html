@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>J.A.R.V.I.S // MARK-VII RED HUD</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/hud-core.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="booting">
+  <!-- Subtle Holographic Scanline Overlay -->
+  <div class="hud-scanlines" aria-hidden="true"></div>
+
+  <!-- Viewport Corner Tactical Brackets -->
+  <div class="hud-frame" aria-hidden="true">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+  </div>
+
+  <div class="hud-shell">
+    <!-- TOP BAR: Branding, Current Time, Connection Indicators & Settings Control -->
+    <header class="hud-topbar">
+      <div class="brand-cluster">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <div class="brand-titles">
+          <h1 id="hudTitle">J.A.R.V.I.S</h1>
+          <span class="header-sub">STARK INDUSTRIES // MARK-VII</span>
+        </div>
+        <span id="modeBadge" class="badge">MARK-VII // STANDBY</span>
+      </div>
+
+      <div class="top-telemetry">
+        <span id="clock" class="clock">00:00:00</span>
+        <span class="sep">|</span>
+        <span id="glinkStatus" class="conn-pill">G-LINK: OFF</span>
+        <span class="sep">|</span>
+        <span id="netStatus" class="conn-pill">NET: ONLINE</span>
+        <button id="hudSettingsBtn" type="button" class="settings-btn" title="Configure Gemini API Key" aria-label="Configure Gemini API Key">
+          ⚙
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN HOLOGRAPHIC WORKSPACE (Mobile Landscape Optimized) -->
+    <main class="hud-grid">
+      <!-- LEFT PANEL: System Status, Battery, Network, Device & Connection Telemetry -->
+      <aside class="hud-panel left-panel" aria-label="System Telemetry">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span class="panel-dot"></span>
+            <h2>SYSTEM TELEMETRY</h2>
+          </div>
+          <span class="panel-code">SEC-01</span>
+        </div>
+
+        <div class="telemetry-list">
+          <div class="tele-row">
+            <span class="tele-key">CORE STATE</span>
+            <span id="status" class="status tele-val">● SYSTEM ONLINE</span>
+          </div>
+          <div class="tele-row">
+            <span class="tele-key">POWER CELL</span>
+            <span id="battStatus" class="tele-val">PWR: --%</span>
+          </div>
+          <div class="tele-row">
+            <span class="tele-key">UPLINK</span>
+            <span id="netTelemetry" class="tele-val">ACTIVE // TLS</span>
+          </div>
+          <div class="tele-row">
+            <span class="tele-key">OPTICS / HUD</span>
+            <span class="tele-val">60HZ // GPU-ACCEL</span>
+          </div>
+        </div>
+
+        <div id="countdownDisplay" class="countdown-display" aria-live="polite"></div>
+
+        <!-- Hacker Override Live Packet Stream (Visible only when code 11062010 is active) -->
+        <section id="hackStream" class="hack-stream" aria-hidden="true">
+          <div class="hack-header">
+            <span>[ ROOT@11062010 ]</span>
+            <span>AES-256</span>
+          </div>
+          <pre id="hackLogs" class="hack-logs"></pre>
+        </section>
+      </aside>
+
+      <!-- CENTER: Abstract Holographic Red Arc Reactor (Main Activation Control) -->
+      <section class="reactor-stage" aria-label="Arc Reactor Voice Activation">
+        <div class="stage-meta top-meta">
+          <span>NEURAL MATRIX // 04-RED</span>
+          <span id="voiceStatus" class="voice-tag">STANDBY</span>
+        </div>
+
+        <div id="core" class="core" role="button" tabindex="0" aria-label="Activate J.A.R.V.I.S. Voice Recognition">
+          <svg class="hud-svg" viewBox="0 0 280 280" aria-hidden="true">
+            <defs>
+              <radialGradient id="coreGlowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.32" />
+                <stop offset="60%" stop-color="currentColor" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Ambient Crimson Core Aura -->
+            <circle cx="140" cy="140" r="134" fill="url(#coreGlowGrad)" />
+
+            <!-- Cardinal Tactical Reticle Marks -->
+            <g stroke="currentColor" stroke-width="1" opacity="0.55">
+              <line x1="140" y1="2" x2="140" y2="15" />
+              <line x1="140" y1="265" x2="140" y2="278" />
+              <line x1="2" y1="140" x2="15" y2="140" />
+              <line x1="265" y1="140" x2="278" y2="140" />
+              <polygon points="140,17 136,11 144,11" fill="currentColor" />
+              <polygon points="140,263 136,269 144,269" fill="currentColor" />
+              <polygon points="17,140 11,136 11,144" fill="currentColor" />
+              <polygon points="263,140 269,136 269,144" fill="currentColor" />
+            </g>
+
+            <!-- Outer Degree Calibration Ring -->
+            <g class="svg-ring-outer">
+              <circle cx="140" cy="140" r="127" fill="none" stroke="currentColor" stroke-width="1"
+                      stroke-dasharray="2 8" opacity="0.5" />
+              <circle cx="140" cy="140" r="121" fill="none" stroke="currentColor" stroke-width="4"
+                      stroke-dasharray="56 42 14 54 48 68 18 46" stroke-linecap="butt" opacity="0.92" />
+              <circle cx="140" cy="140" r="113" fill="none" stroke="currentColor" stroke-width="1.5"
+                      stroke-dasharray="3 6" opacity="0.65" />
+            </g>
+
+            <!-- Mid Counter-Rotating Segmented Ring -->
+            <g class="svg-ring-mid">
+              <circle cx="140" cy="140" r="101" fill="none" stroke="currentColor" stroke-width="1.4"
+                      stroke-dasharray="76 30 12 30 88 40" opacity="0.7" />
+              <circle cx="140" cy="140" r="91" fill="none" stroke="currentColor" stroke-width="5.5"
+                      stroke-dasharray="3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 500"
+                      transform="rotate(148 140 140)" opacity="0.9" />
+              <g fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.85">
+                <rect x="137.5" y="42" width="5" height="9" rx="2.5" transform="rotate(15 140 140)" />
+                <rect x="137.5" y="42" width="5" height="9" rx="2.5" transform="rotate(30 140 140)" />
+                <rect x="137.5" y="42" width="5" height="9" rx="2.5" transform="rotate(45 140 140)" />
+                <rect x="137.5" y="42" width="5" height="9" rx="2.5" transform="rotate(60 140 140)" />
+                <rect x="137.5" y="42" width="5" height="9" rx="2.5" transform="rotate(75 140 140)" />
+                <rect x="137.5" y="42" width="5" height="9" rx="2.5" transform="rotate(165 140 140)" />
+                <rect x="137.5" y="42" width="5" height="9" rx="2.5" transform="rotate(180 140 140)" />
+                <rect x="137.5" y="42" width="5" height="9" rx="2.5" transform="rotate(195 140 140)" />
+                <rect x="137.5" y="42" width="5" height="9" rx="2.5" transform="rotate(210 140 140)" />
+              </g>
+            </g>
+
+            <!-- Inner High-Speed Containment Ring -->
+            <g class="svg-ring-inner">
+              <circle cx="140" cy="140" r="76" fill="none" stroke="currentColor" stroke-width="1" opacity="0.65" />
+              <circle cx="140" cy="140" r="71" fill="none" stroke="currentColor" stroke-width="3.5"
+                      stroke-dasharray="1.5 4.5" opacity="0.85" />
+              <circle cx="140" cy="140" r="60" fill="none" stroke="currentColor" stroke-width="4"
+                      stroke-dasharray="92 12 92 12 92 12 68 12" stroke-linecap="round" />
+            </g>
+          </svg>
+
+          <!-- Centered Crimson Arc Reactor Nucleus -->
+          <div class="inner">
+            <span id="coreLabel">J.A.R.V.I.S</span>
+            <span class="core-sub">TAP TO ENGAGE</span>
+          </div>
+        </div>
+
+        <div class="stage-meta bottom-meta">
+          <span id="footerText">ARC REACTOR // CRIMSON MATRIX</span>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: J.A.R.V.I.S Response Display, Conversation Output & Activity Log -->
+      <section class="hud-panel right-panel" aria-live="polite" aria-label="Communication Log">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span class="panel-dot"></span>
+            <h2 id="panelTitle">COMMUNICATION LOG</h2>
+          </div>
+          <span class="panel-code">TAP SYS TO COPY</span>
+        </div>
+
+        <div id="logHistory" class="log-history">
+          <p class="log-line">
+            <span class="prompt" id="userPrompt">USR &gt;</span>
+            <span id="heard">Awaiting voice input...</span>
+          </p>
+          <p class="log-line response-line" id="responseLine" title="Tap to copy response">
+            <span class="prompt" id="sysPrompt">SYS &gt;</span>
+            <span id="response">All systems nominal. Tap the reactor core to speak or enter a directive below.</span><span class="cursor" aria-hidden="true">_</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM CONSOLE: Compact Voice Visualizer, Text Command Input & Send Button -->
+    <footer class="hud-bottombar">
+      <div class="visualizer-wrap" aria-hidden="true">
+        <canvas id="audioVisualizer" width="160" height="22"></canvas>
+      </div>
+
+      <form id="cmdForm" class="cmd-form" autocomplete="off">
+        <span class="cmd-prefix">&gt;_</span>
+        <input id="cmdInput" type="text" placeholder="Enter tactical directive or tap reactor core..." aria-label="Enter J.A.R.V.I.S. command" />
+        <button type="submit" class="cmd-send" aria-label="Execute Command">SEND</button>
+      </form>
+    </footer>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
